@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ "Editar" if restaurant else "Nuevo" }} restaurante · FriendlyEats{% endblock %}
+{% block content %}
+<h1>{{ "Editar" if restaurant else "Nuevo" }} restaurante</h1>
+<form id="restaurant-form" class="form"
+      data-mode="{{ 'edit' if restaurant else 'create' }}"
+      {% if restaurant %}data-id="{{ restaurant.id }}"{% endif %}>
+  <label for="name">Nombre</label>
+  <input id="name" name="name" required maxlength="100" value="{{ restaurant.name if restaurant else '' }}">
+
+  <label for="category">Categoría</label>
+  <input id="category" name="category" required maxlength="50" value="{{ restaurant.category if restaurant else '' }}">
+
+  <label for="city">Ciudad</label>
+  <input id="city" name="city" required maxlength="50" value="{{ restaurant.city if restaurant else '' }}">
+
+  <label for="price">Precio</label>
+  <select id="price" name="price" required>
+    <option value="1" {{ "selected" if restaurant and restaurant.price == 1 }}>$</option>
+    <option value="2" {{ "selected" if (restaurant and restaurant.price == 2) or not restaurant }}>$$</option>
+    <option value="3" {{ "selected" if restaurant and restaurant.price == 3 }}>$$$</option>
+  </select>
+
+  <label for="photoUrl">URL de imagen (opcional)</label>
+  <input id="photoUrl" name="photoUrl" type="url" value="{{ restaurant.photoUrl if restaurant and restaurant.photoUrl else '' }}">
+
+  <div class="actions">
+    <button type="submit" class="btn">Guardar</button>
+    <a class="link" href="{{ '/restaurants/' ~ restaurant.id if restaurant else '/' }}">Cancelar</a>
+  </div>
+</form>
+<p id="message" class="flash" hidden></p>
+{% endblock %}

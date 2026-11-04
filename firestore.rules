@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Sprint 1: solo desarrollo local con emulador.
+    // El Sprint 2 agregará Authentication y reglas por propietario (ownerId).
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

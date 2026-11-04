@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Restaurantes · FriendlyEats{% endblock %}
+{% block content %}
+<h1>Restaurantes populares</h1>
+
+{% if deleted %}<p class="flash ok">Restaurante eliminado correctamente.</p>{% endif %}
+
+<form class="filters" method="get" action="/">
+  <input name="city" placeholder="Ciudad" value="{{ filters.city }}">
+  <input name="category" placeholder="Categoría" value="{{ filters.category }}">
+  <select name="price">
+    <option value="">Cualquier precio</option>
+    <option value="1" {{ "selected" if filters.price == "1" }}>$</option>
+    <option value="2" {{ "selected" if filters.price == "2" }}>$$</option>
+    <option value="3" {{ "selected" if filters.price == "3" }}>$$$</option>
+  </select>
+  <select name="order_by">
+    <option value="name" {{ "selected" if filters.order_by == "name" }}>Ordenar por nombre</option>
+    <option value="avgRating" {{ "selected" if filters.order_by == "avgRating" }}>Mejor calificación</option>
+  </select>
+  <button type="submit">Filtrar</button>
+  <a href="/" class="link">Limpiar</a>
+</form>
+
+{% if restaurants %}
+<section class="grid">
+  {% for r in restaurants %}
+  <article class="card">
+    {% if r.photoUrl %}
+      <img src="{{ r.photoUrl }}" alt="Foto de {{ r.name }}" loading="lazy">
+    {% else %}
+      <div class="placeholder">🍴</div>
+    {% endif %}
+    <div class="card-body">
+      <h2>{{ r.name }}</h2>
+      <p class="meta">{{ r.category }} · {{ r.city }}</p>
+      <p class="meta"><span class="price">{{ "$" * r.price }}</span> · ⭐ {{ "%.1f"|format(r.avgRating) }} ({{ r.numRatings }})</p>
+      <a class="btn" href="/restaurants/{{ r.id }}">Ver detalles</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="empty">
+  <p>No hay restaurantes que coincidan.</p>
+  <a class="btn" href="/restaurants/new">Registrar el primero</a>
+</section>
+{% endif %}
+
+{% if next_cursor %}
+<p class="pager"><a class="btn" href="/?{{ base_qs ~ '&' if base_qs }}after={{ next_cursor }}">Siguiente página →</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ restaurant.name }} · FriendlyEats{% endblock %}
+{% block content %}
+<article class="detail">
+  {% if restaurant.photoUrl %}
+    <img src="{{ restaurant.photoUrl }}" alt="Foto de {{ restaurant.name }}">
+  {% else %}
+    <div class="placeholder big">🍴</div>
+  {% endif %}
+  <h1>{{ restaurant.name }}</h1>
+  <dl>
+    <dt>Categoría</dt><dd>{{ restaurant.category }}</dd>
+    <dt>Ciudad</dt><dd>{{ restaurant.city }}</dd>
+    <dt>Precio</dt><dd class="price">{{ "$" * restaurant.price }}</dd>
+    <dt>Calificación</dt><dd>⭐ {{ "%.1f"|format(restaurant.avgRating) }} ({{ restaurant.numRatings }} reseñas)</dd>
+  </dl>
+  <div class="actions">
+    <a class="btn" href="/restaurants/{{ restaurant.id }}/edit">Editar</a>
+    <button type="button" class="btn danger" data-delete-id="{{ restaurant.id }}" data-delete-name="{{ restaurant.name }}">Eliminar</button>
+    <a class="link" href="/">← Volver</a>
+  </div>
+  <p id="message" class="flash" hidden></p>
+</article>
+{% endblock %}
